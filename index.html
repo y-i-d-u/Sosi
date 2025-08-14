@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sosi1 — Video Hub</title>
+  <meta name="description" content="sosi1: simple video hub made on a phone with only HTML + CSS" />
+  <style>
+    :root {
+      --bg: #0f1222;
+      --card: #171a2e;
+      --ink: #e8ebff;
+      --muted: #b4b9e6;
+      --brand: #6d8bff;
+      --accent: #86ffd3;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: system-ui, sans-serif;
+      color: var(--ink); background: var(--bg);
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+
+    header { position: sticky; top: 0; z-index: 10; background: rgba(15,18,34,0.6); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+    .brand { font-weight: 700; letter-spacing: 0.5px; }
+    .nav a { color: var(--ink); padding: 6px 10px; border-radius: 10px; }
+    .nav a:hover { background: rgba(255,255,255,0.06); }
+
+    .description { margin: 28px 0; padding: 18px; background: var(--card); border-radius: 18px; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+    .card { background: var(--card); border-radius: 18px; overflow: hidden; cursor: pointer; }
+    .media { aspect-ratio: 16/9; width: 100%; display: grid; place-items: center; background: #0c0f1f; }
+    .media img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px 18px 0 0; }
+
+    .body { padding: 12px; }
+    .title { font-weight: 600; margin: 0 0 4px; }
+    .meta { color: var(--muted); font-size: 14px; }
+
+    footer { border-top: 1px solid rgba(255,255,255,0.06); margin-top: 36px; }
+    footer .row { display: flex; justify-content: space-between; padding: 18px 0; color: var(--muted); }
+
+    /* Invitation links styled as buttons */
+    .invite-link {
+      display: inline-block;
+      margin: 6px 4px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--brand);
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .invite-link:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">sosi1</div>
+      <nav>
+        <a href="#videos">Videos</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="description">
+      <h1>WELCOME</h1>
+      <h2>እንኳን ደና መጡ</h2>
+      <p> .ይህ የስኬት መንገድ ነው። አስደሳች ዜና አለኝ እሱም በቀላሉ ገንዘብ ለመስራት ለምትፈልጉ ሰዎች ብቻ ነው:: በዓይነቱ የተለየ ምርጥ አፕ ላስተዋውቃችሁ ነው።  አሁን ላይ በብዙ መንገድ ብዞችን እየጠቀመ የሚገኝ አፕ ሲሆን የonline ስራ ልምድ ለሌላችሁ እንኳ በጣም ቀላል ሲሆን የሰራቹትን ገንዘብ በCBE በTelebirr በአቢሲኒያ ባንክ እና በBinance በቀላሉ  Withdraw ማድረግ ትችላላችሁ።</p>
+      <p> ሰላም እኔ Agent ሶሲ እባላለሁ።  ይህን የonline ስራ መስራት ከጀመርኩ 2 ወር በላይ ሆኖኛል። በዚህ አፕ በቀን ከ20$ በላይ በቀላሉ እየሰራው አገኛለሁ። ለመስራት ቀላል እና ምቹ በመሆኑ ለኔ እንደ መዝናኛም ጭምር ነው። ሌላኛው ጥሩ ጎኑ ደሞ ማንኛውም ሰው መስራት የሚችል መሆኑ እና የትምህርት ደረጃ የማይጠይቅ በየትኛውም ቦታና ሰዓት መስራት ስለሚቻል በጣም ተመራጭ ያደርገዋል። ሥራው ምንም አይነት የገንዘብ investment አለመፈለጉ ለየት ሲያደርገው ስልክና Internet ብቻ በመጠቀም የሚሰራ ሲሆን በየትኛውም  ቋንቋ መስራት ስለሚቻል ማንኛውም ሰው  ሰርቶ  ስኬታማ ይሆናል :: <h2>እኔም እንድትሰሩ አበረታታለሁ።</h2></p>
+    </div>
+
+    <!-- New line before invitation links -->
+    <div style="margin: 20px 0; text-align: center; font-size: 16px;">
+      አፑን ለማውረድ ከአምስቱ በአንዱ ይሞክሩ
+    </div>
+
+    <!-- Invitation Links Section -->
+    <section id="invitation-links" style="margin: 20px 0;">
+      <div class="card" style="padding: 18px; text-align: center;">
+        <h2>Invitation Links</h2>
+        <p><a href="https://u.nk1.me/3kcm62b" target="_blank" class="invite-link">Invitation Link 1</a></p>
+        <p><a href="https://u.nk1.me/clb9ci" target="_blank" class="invite-link">Invitation Link 2</a></p>
+        <p><a href="https://u.nk1.me/3qm7lmq" target="_blank" class="invite-link">Invitation Link 3</a></p>
+        <p><a href="https://u.nk1.me/3j8eq6r" target="_blank" class="invite-link">Invitation Link 4</a></p>
+        <p><a href="https://u.nk1.me/1dp1b1k" target="_blank" class="invite-link">Invitation Link 5</a></p>
+      </div>
+    </section>
+    <section id="videos" class="grid">
+      <article class="card" onclick="window.open('https://youtu.be/F62hTHqZ7kk?si=ztfYwfVO5-kd6sDj','_blank')">
+        <div class="media">
+          <img src="https://img.youtube.com/vi/F62hTHqZ7kk/hqdefault.jpg" alt="Video 1">
+        </div>
+        <div class="body">
+          <p class="title">Video 1</p>
+          <p class="meta">Click to watch on YouTube</p>
+        </div>
+      </article>
+
+      <article class="card" onclick="window.open('https://youtu.be/bnaoujamKEQ?si=_h0o-PYPOd_jY4WR','_blank')">
+        <div class="media">
+          <img src="https://img.youtube.com/vi/bnaoujamKEQ/hqdefault.jpg" alt="Video 2">
+        </div>
+        <div class="body">
+          <p class="title">Video 2</p>
+          <p class="meta">Click to watch on YouTube</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="about" style="margin-top: 28px">
+      <div class="card" style="padding: 18px">
+        <h2>About sosi1</h2>
+        <p>Lightweight, responsive, and made without frameworks. You can host this anywhere </p>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top: 28px">
+      <div class="card" style="padding: 18px">
+        <h2>Contact</h2>
+        <p>Phone: <a href="tel:+251 926773877">+251 926773877</a> • Instagram: <a href="#">@yourhandle</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+        </html>
